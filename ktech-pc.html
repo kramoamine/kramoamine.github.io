@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Amine Kramo">
+<meta name="description" content="K.TECH-PC V4 : application de diagnostic PC multi-plateforme développée avec Python, PySide6 et SQLite.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kramoamine.github.io/ktech-pc.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Portfolio Amine Kramo">
+<meta property="og:title" content="K.TECH-PC V4 | Diagnostic & Tests PC">
+<meta property="og:description" content="Application de diagnostic matériel, inventaire PC et rapports PDF/Excel pour Windows, macOS et Linux.">
+<meta property="og:url" content="https://kramoamine.github.io/ktech-pc.html">
+<title>K.TECH-PC V4 | Amine Kramo</title>
+<style>
+:root{--bg:#050d18;--bg2:#081525;--card:#0b1b2e;--card2:#10243b;--border:#173250;--text:#eaf4ff;--muted:#9fb3c8;--cyan:#22d3ee;--blue:#3b82f6;--green:#22c55e;--gradient:linear-gradient(120deg,var(--cyan),var(--blue));--max:1120px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{font-family:"Segoe UI",Arial,sans-serif;background:radial-gradient(circle at 85% 5%,rgba(34,211,238,.08),transparent 30%),var(--bg);color:var(--text);line-height:1.7}.container{width:min(var(--max),92%);margin:auto}header{position:sticky;top:0;z-index:10;background:rgba(5,13,24,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}.navbar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;text-decoration:none;color:var(--text)}.brand span{color:var(--cyan)}.nav-actions{display:flex;align-items:center;gap:18px}.back-link,.lang-btn{color:var(--muted);text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}.back-link:hover,.lang-btn:hover{color:var(--cyan)}.hero{padding:95px 0 78px;text-align:center}.label{display:inline-flex;padding:7px 14px;border-radius:50px;color:var(--cyan);background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.25);font-size:.76rem;font-weight:800;letter-spacing:.08em}.hero h1{max-width:900px;margin:22px auto 18px;font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.1}.gradient{display:block;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:830px;margin:auto;color:var(--muted);font-size:1.05rem}.meta{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:28px}.meta span,.tag{padding:6px 12px;border-radius:50px;background:rgba(255,255,255,.035);border:1px solid var(--border);color:#c9deee;font-size:.79rem}section{padding:72px 0;border-top:1px solid rgba(255,255,255,.06)}.section-head{max-width:760px;margin-bottom:32px}.eyebrow{display:block;margin-bottom:7px;color:var(--cyan);font-size:.75rem;font-weight:800;letter-spacing:.16em}.section-head h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.2;margin-bottom:10px}.section-head p,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.card{padding:26px;border-radius:18px;border:1px solid var(--border);background:linear-gradient(145deg,var(--card2),var(--card))}.card h3{color:var(--cyan);margin-bottom:10px}.card p{color:var(--muted)}.icon{font-size:1.5rem;margin-bottom:12px}.feature-list{display:grid;gap:10px;list-style:none}.feature-list li{padding:12px 14px;border-radius:11px;background:rgba(5,13,24,.42);border:1px solid rgba(255,255,255,.05);color:var(--muted)}.feature-list li:before{content:"✓";color:var(--green);font-weight:900;margin-right:10px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.note{padding:20px;border-left:3px solid var(--cyan);background:rgba(34,211,238,.055);border-radius:0 12px 12px 0;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-flex;padding:11px 17px;border-radius:10px;text-decoration:none;font-weight:750;border:1px solid rgba(34,211,238,.3);color:var(--cyan);background:rgba(34,211,238,.07)}.btn.primary{background:var(--gradient);color:#04101d;border:0}footer{padding:26px 0;border-top:1px solid rgba(255,255,255,.07);color:var(--muted);font-size:.85rem}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.gallery-item{margin:0;padding:10px;border:1px solid var(--border);border-radius:16px;background:var(--card);overflow:hidden}
+.gallery-item button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.gallery-item img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#061326;border-radius:10px;transition:transform .25s ease}
+.gallery-item button:hover img{transform:scale(1.015)}
+.gallery-item figcaption{padding:10px 5px 2px;color:var(--muted);font-size:.9rem}
+.lightbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,5,12,.94)}
+.lightbox.open{display:flex}.lightbox img{max-width:min(1100px,94vw);max-height:86vh;object-fit:contain;border-radius:10px;box-shadow:0 20px 70px #000}
+.lightbox-close{position:absolute;top:18px;right:22px;border:1px solid #456078;border-radius:50%;width:44px;height:44px;background:#10243b;color:white;font-size:1.5rem;cursor:pointer}
+@media(max-width:760px){.gallery{grid-template-columns:1fr}.gallery-item img{aspect-ratio:16/9}}
+
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:70px 0 55px}.navbar{min-height:64px}.nav-actions{gap:10px}.back-link{font-size:.82rem}}
+</style>
+</head>
+<body>
+<header><div class="container navbar">
+<a class="brand" href="index.html">Amine <span>Kramo</span></a>
+<div class="nav-actions">
+<button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+<a class="back-link" href="index.html#realisations" data-fr="← Retour au Portfolio" data-en="← Back to Portfolio">← Retour au Portfolio</a>
+</div>
+</div></header>
+<main>
+<section class="hero"><div class="container">
+<span class="label" data-fr="PROJET PERSONNEL · DÉVELOPPEMENT LOGICIEL" data-en="PERSONAL PROJECT · SOFTWARE DEVELOPMENT">PROJET PERSONNEL · DÉVELOPPEMENT LOGICIEL</span>
+<h1>K.TECH-PC <span class="gradient" data-fr="Diagnostic & Tests PC" data-en="PC Diagnostics & Tests">Diagnostic & Tests PC</span></h1>
+<p data-fr="Conception et développement d'une application de diagnostic informatique destinée à collecter les informations matérielles, effectuer des contrôles et tests, gérer un parc de PC et produire des rapports techniques. La version 4.0 introduit une base multi-plateforme." data-en="Design and development of a PC diagnostic application for collecting hardware information, running checks and tests, managing a PC inventory and producing technical reports. Version 4.0 introduces a multi-platform foundation.">Conception et développement d'une application de diagnostic informatique destinée à collecter les informations matérielles, effectuer des contrôles et tests, gérer un parc de PC et produire des rapports techniques. La version 4.0 introduit une base multi-plateforme.</p>
+<div class="meta"><span>🐍 Python 3</span><span>🖥️ PySide6</span><span>🗄️ SQLite</span><span>📄 PDF / Excel</span><span>🌐 Windows · macOS · Linux</span></div>
+</div></section>
+
+<section><div class="container">
+<div class="section-head"><span class="eyebrow" data-fr="PRÉSENTATION" data-en="OVERVIEW">PRÉSENTATION</span><h2 data-fr="Objectif du projet" data-en="Project Objective">Objectif du projet</h2><p data-fr="Créer un outil de diagnostic centralisé avec une interface de bureau claire, des données locales et des résultats basés sur les informations réellement exposées par le matériel et le système." data-en="Build a centralized diagnostic tool with a clear desktop interface, local data storage and results based on information actually exposed by the hardware and operating system.">Créer un outil de diagnostic centralisé avec une interface de bureau claire, des données locales et des résultats basés sur les informations réellement exposées par le matériel et le système.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">🔎</div><h3 data-fr="Inventaire matériel" data-en="Hardware Inventory">Inventaire matériel</h3><p data-fr="Collecte des informations relatives au processeur, à la mémoire RAM, au GPU, au stockage, à la carte mère, au système et à certains périphériques." data-en="Collects information about the processor, RAM, GPU, storage, motherboard, operating system and selected peripherals.">Collecte des informations relatives au processeur, à la mémoire RAM, au GPU, au stockage, à la carte mère, au système et à certains périphériques.</p></article>
+<article class="card"><div class="icon">🧪</div><h3 data-fr="Diagnostic & tests" data-en="Diagnostics & Tests">Diagnostic & tests</h3><p data-fr="Pages dédiées aux tests matériels et interactifs, avec affichage des résultats et des états lorsque les mesures sont disponibles." data-en="Dedicated pages for hardware and interactive tests, displaying results and statuses when measurements are available.">Pages dédiées aux tests matériels et interactifs, avec affichage des résultats et des états lorsque les mesures sont disponibles.</p></article>
+<article class="card"><div class="icon">📊</div><h3 data-fr="Rapports techniques" data-en="Technical Reports">Rapports techniques</h3><p data-fr="Génération de rapports PDF et Excel par ordinateur, ainsi qu'un classeur global pour consulter plusieurs machines et leurs historiques." data-en="Generates PDF and Excel reports per computer, plus a consolidated workbook for reviewing multiple machines and their histories.">Génération de rapports PDF et Excel par ordinateur, ainsi qu'un classeur global pour consulter plusieurs machines et leurs historiques.</p></article>
+<article class="card"><div class="icon">💾</div><h3 data-fr="Gestion du parc" data-en="PC Inventory Management">Gestion du parc</h3><p data-fr="Enregistrement des ordinateurs et conservation de l'historique des diagnostics dans une base SQLite locale, avec prise en charge d'un mode portable et d'une base sur clé USB." data-en="Registers computers and keeps diagnostic history in a local SQLite database, with portable operation and support for a USB-based database.">Enregistrement des ordinateurs et conservation de l'historique des diagnostics dans une base SQLite locale, avec prise en charge d'un mode portable et d'une base sur clé USB.</p></article>
+</div>
+</div></section>
+
+<section><div class="container">
+<div class="section-head"><span class="eyebrow" data-fr="FONCTIONNALITÉS" data-en="FEATURES">FONCTIONNALITÉS</span><h2 data-fr="Fonctions principales" data-en="Main Features">Fonctions principales</h2></div>
+<div class="grid">
+<div class="card"><h3 data-fr="Analyse du PC" data-en="PC Analysis">Analyse du PC</h3><ul class="feature-list">
+<li data-fr="Informations système et composants matériels" data-en="Operating system and hardware information">Informations système et composants matériels</li>
+<li data-fr="Informations sur la batterie et les capteurs selon le matériel" data-en="Battery and sensor information where supported">Informations sur la batterie et les capteurs selon le matériel</li>
+<li data-fr="Informations de stockage et état SMART lorsque disponible" data-en="Storage information and SMART health when available">Informations de stockage et état SMART lorsque disponible</li>
+<li data-fr="Informations RAM et indications de mise à niveau avec statut de vérification" data-en="RAM details and upgrade guidance with verification status">Informations RAM et indications de mise à niveau avec statut de vérification</li>
+</ul></div>
+<div class="card"><h3 data-fr="Administration de l'application" data-en="Application Management">Administration de l'application</h3><ul class="feature-list">
+<li data-fr="Historique des diagnostics et gestion des ordinateurs enregistrés" data-en="Diagnostic history and registered PC management">Historique des diagnostics et gestion des ordinateurs enregistrés</li>
+<li data-fr="Base de données SQLite et stockage local" data-en="SQLite database and local storage">Base de données SQLite et stockage local</li>
+<li data-fr="Interface en français et en arabe avec prise en charge RTL" data-en="French and Arabic interface with RTL support">Interface en français et en arabe avec prise en charge RTL</li>
+<li data-fr="Thèmes clair et bleu sombre" data-en="Light and dark-blue themes">Thèmes clair et bleu sombre</li>
+</ul></div>
+</div>
+</div></section>
+
+<section><div class="container">
+<div class="section-head"><span class="eyebrow" data-fr="ARCHITECTURE TECHNIQUE" data-en="TECHNICAL ARCHITECTURE">ARCHITECTURE TECHNIQUE</span><h2 data-fr="Technologies & conception" data-en="Technology & Design">Technologies & conception</h2><p data-fr="La version V4 sépare les collecteurs propres à chaque système de la logique commune de l'application." data-en="Version 4 separates operating-system-specific collectors from the application's shared core logic.">La version V4 sépare les collecteurs propres à chaque système de la logique commune de l'application.</p></div>
+<div class="grid">
+<article class="card"><h3>Python 3 · PySide6</h3><p data-fr="Python pour la logique applicative et PySide6 pour construire l'interface graphique de bureau." data-en="Python for application logic and PySide6 for the desktop graphical interface.">Python pour la logique applicative et PySide6 pour construire l'interface graphique de bureau.</p></article>
+<article class="card"><h3>SQLite</h3><p data-fr="Stockage local des ordinateurs enregistrés, des résultats et de l'historique des diagnostics." data-en="Local storage for registered computers, results and diagnostic history.">Stockage local des ordinateurs enregistrés, des résultats et de l'historique des diagnostics.</p></article>
+<article class="card"><h3>Windows · macOS · Linux</h3><p data-fr="Collecteurs adaptés aux systèmes : WMI/PowerShell sous Windows, system_profiler sous macOS et outils système Linux comme lscpu et lsblk." data-en="Platform-specific collectors: WMI/PowerShell on Windows, system_profiler on macOS and Linux system utilities such as lscpu and lsblk.">Collecteurs adaptés aux systèmes : WMI/PowerShell sous Windows, system_profiler sous macOS et outils système Linux comme lscpu et lsblk.</p></article>
+<article class="card"><h3>PDF · Excel</h3><p data-fr="Création de rapports détaillés et de classeurs de synthèse pour faciliter la consultation et le suivi." data-en="Creation of detailed reports and summary workbooks for easier review and tracking.">Création de rapports détaillés et de classeurs de synthèse pour faciliter la consultation et le suivi.</p></article>
+</div>
+<div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">SQLite</span><span class="tag">psutil</span><span class="tag">WMI</span><span class="tag">PowerShell</span><span class="tag">system_profiler</span><span class="tag">lscpu</span><span class="tag">lsblk</span><span class="tag">PyInstaller</span></div>
+</div></section>
+
+
+<section id="screenshots"><div class="container">
+<div class="section-head"><span class="eyebrow" data-fr="CAPTURES DE L’APPLICATION" data-en="APPLICATION SCREENSHOTS">CAPTURES DE L’APPLICATION</span><h2 data-fr="Aperçu de l’interface K.TECH-PC V4" data-en="K.TECH-PC V4 Interface Preview">Aperçu de l’interface K.TECH-PC V4</h2><p data-fr="Cinq captures réelles présentant le tableau de bord, les informations matérielles, la gestion du parc et les tests diagnostiques." data-en="Five real screenshots showing the dashboard, hardware information, PC inventory management and diagnostic tests.">Cinq captures réelles présentant le tableau de bord, les informations matérielles, la gestion du parc et les tests diagnostiques.</p></div>
+<div class="gallery">
+<figure class="gallery-item"><button type="button" data-full="ktech-pc-01-dashboard.jpg" aria-label="Agrandir le tableau de bord"><img src="ktech-pc-01-dashboard.jpg" alt="Tableau de bord K.TECH-PC V4 avec état global et performances" loading="lazy"></button><figcaption data-fr="01 — Tableau de bord et état global du PC" data-en="01 — Dashboard and overall PC status">01 — Tableau de bord et état global du PC</figcaption></figure>
+<figure class="gallery-item"><button type="button" data-full="ktech-pc-02-informations-pc.jpg" aria-label="Agrandir les informations PC"><img src="ktech-pc-02-informations-pc.jpg" alt="Informations PC : processeur, mémoire, carte graphique et stockage" loading="lazy"></button><figcaption data-fr="02 — Informations détaillées sur le matériel" data-en="02 — Detailed hardware information">02 — Informations détaillées sur le matériel</figcaption></figure>
+<figure class="gallery-item"><button type="button" data-full="ktech-pc-03-gestion-parc.jpg" aria-label="Agrandir la gestion du parc"><img src="ktech-pc-03-gestion-parc.jpg" alt="Gestion du parc informatique et ordinateurs enregistrés" loading="lazy"></button><figcaption data-fr="03 — Gestion du parc informatique" data-en="03 — PC inventory management">03 — Gestion du parc informatique</figcaption></figure>
+<figure class="gallery-item"><button type="button" data-full="ktech-pc-04-tests-diagnostiques.jpg" aria-label="Agrandir les tests diagnostiques"><img src="ktech-pc-04-tests-diagnostiques.jpg" alt="Écran des tests diagnostiques et vérifications matérielles" loading="lazy"></button><figcaption data-fr="04 — Tests diagnostiques et vérifications matérielles" data-en="04 — Diagnostic tests and hardware checks">04 — Tests diagnostiques et vérifications matérielles</figcaption></figure>
+<figure class="gallery-item"><button type="button" data-full="ktech-pc-05-dashboard-details.jpg" aria-label="Agrandir le tableau de bord détaillé"><img src="ktech-pc-05-dashboard-details.jpg" alt="Vue détaillée du tableau de bord K.TECH-PC" loading="lazy"></button><figcaption data-fr="05 — Vue complémentaire du tableau de bord" data-en="05 — Additional dashboard view">05 — Vue complémentaire du tableau de bord</figcaption></figure>
+</div></div></section>
+<div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Image agrandie"><button class="lightbox-close" type="button" aria-label="Fermer">×</button><img src="" alt=""></div>
+
+<section><div class="container">
+<div class="section-head"><span class="eyebrow" data-fr="FIABILITÉ & LIMITES" data-en="RELIABILITY & LIMITATIONS">FIABILITÉ & LIMITES</span><h2 data-fr="Des résultats transparents" data-en="Transparent Results">Des résultats transparents</h2></div>
+<div class="note" data-fr="L'application n'invente pas les valeurs manquantes : lorsqu'une donnée n'est pas exposée par le matériel, le pilote ou le système, elle est indiquée comme « Non disponible ». Certaines fonctions dépendent des droits administrateur et d'utilitaires optionnels. La prise en charge macOS/Linux de V4 constitue une première base multi-plateforme ; l'interface, les tests matériels et les packages doivent encore être validés sur des machines réelles de ces systèmes avant une diffusion de production." data-en="The application does not fabricate missing values: when information is not exposed by the hardware, driver or operating system, it is marked as “Not available”. Some features depend on administrator privileges and optional utilities. V4's macOS/Linux support is an initial multi-platform foundation; the interface, hardware tests and packages still need validation on real machines running those systems before production release.">L'application n'invente pas les valeurs manquantes : lorsqu'une donnée n'est pas exposée par le matériel, le pilote ou le système, elle est indiquée comme « Non disponible ». Certaines fonctions dépendent des droits administrateur et d'utilitaires optionnels. La prise en charge macOS/Linux de V4 constitue une première base multi-plateforme ; l'interface, les tests matériels et les packages doivent encore être validés sur des machines réelles de ces systèmes avant une diffusion de production.</div>
+<div class="actions"><a class="btn primary" href="index.html#realisations" data-fr="Retour aux projets" data-en="Back to Projects">Retour aux projets</a><a class="btn" href="https://github.com/kramoamine/kramoamine.github.io" target="_blank" rel="noopener" data-fr="Voir le portfolio GitHub" data-en="View Portfolio on GitHub">Voir le portfolio GitHub</a></div>
+</div></section>
+</main>
+<footer><div class="container footer-inner"><span>© <span id="year"></span> Amine Kramo</span><span data-fr="K.TECH-PC V4 · Projet de développement logiciel" data-en="K.TECH-PC V4 · Software Development Project">K.TECH-PC V4 · Projet de développement logiciel</span></div></footer>
+<script>
+(() => {
+  const key = "portfolioLanguage";
+  const button = document.getElementById("langToggle");
+  const elements = document.querySelectorAll("[data-fr][data-en]");
+  function apply(lang) {
+    document.documentElement.lang = lang;
+    elements.forEach(el => { el.textContent = el.dataset[lang]; });
+    button.textContent = lang === "fr" ? "EN" : "FR";
+    button.setAttribute("aria-label", lang === "fr" ? "Switch to English" : "Passer en français");
+    try { localStorage.setItem(key, lang); } catch (_) {}
+  }
+  let saved = "fr";
+  try { saved = localStorage.getItem(key) || "fr"; } catch (_) {}
+  apply(saved === "en" ? "en" : "fr");
+  button.addEventListener("click", () => apply(document.documentElement.lang === "fr" ? "en" : "fr"));
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const lightbox = document.getElementById("imageLightbox");
+  const lightboxImage = lightbox.querySelector("img");
+  document.querySelectorAll(".gallery-item button[data-full]").forEach(button => {
+    button.addEventListener("click", () => {
+      const image = button.querySelector("img");
+      lightboxImage.src = button.dataset.full;
+      lightboxImage.alt = image.alt;
+      lightbox.classList.add("open");
+    });
+  });
+  function closeLightbox(){ lightbox.classList.remove("open"); lightboxImage.src = ""; }
+  lightbox.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", event => { if(event.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", event => { if(event.key === "Escape") closeLightbox(); });
+
+})();
+</script>
+</body>
+</html>
