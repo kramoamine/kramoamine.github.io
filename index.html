@@ -39,6 +39,84 @@
     @media(max-width:1100px){.formation-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:950px){.hero,.about-grid,.contact-box{grid-template-columns:1fr}.skills-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:850px){.projects-grid{grid-template-columns:1fr}}@media(max-width:760px){.menu-toggle{display:block}#mainNav{position:absolute;top:100%;left:0;width:100%;display:none;flex-direction:column;padding:12px;background:#071421}#mainNav.open{display:flex}.hero{grid-template-columns:1fr;min-height:auto;padding:52px 0}.skills-grid,.about-info,.formation-grid{grid-template-columns:1fr}.experience-top,.footer-content{flex-direction:column}.missions ul{grid-template-columns:1fr}.contact-box{padding:23px}}
   </style>
 </head>
+  <!-- Profile Photo Lightbox -->
+<div id="profileLightbox" class="profile-lightbox">
+  <button id="closeProfileLightbox" aria-label="Close">&times;</button>
+  <img src="" alt="Amine Kramo">
+</div>
+
+<style>
+.profile-photo {
+  cursor: zoom-in;
+  transition: transform .25s ease;
+}
+
+.profile-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, .94);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.profile-lightbox.active {
+  display: flex;
+}
+
+.profile-lightbox img {
+  max-width: 90%;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 3px solid #22d3ee;
+  border-radius: 15px;
+}
+
+#closeProfileLightbox {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 38px;
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+</style>
+
+<script>
+(function () {
+  const photo = document.querySelector(".profile-photo");
+  const box = document.getElementById("profileLightbox");
+  const enlarged = box.querySelector("img");
+  const close = document.getElementById("closeProfileLightbox");
+
+  if (!photo || !box) return;
+
+  photo.addEventListener("click", function () {
+    enlarged.src = photo.src;
+    enlarged.alt = photo.alt;
+    box.classList.add("active");
+  });
+
+  function closeBox() {
+    box.classList.remove("active");
+    enlarged.src = "";
+  }
+
+  close.addEventListener("click", closeBox);
+
+  box.addEventListener("click", function (e) {
+    if (e.target === box) closeBox();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeBox();
+  });
+})();
+</script>
 <body>
 <header><div class="container navbar"><a href="#accueil" class="brand"><img src="banner.jpg" alt="Logo du portfolio Amine Kramo" class="brand-logo" width="46" height="46"><span class="brand-name">Amine <span>Kramo</span></span></a><div class="navigation-area"><nav id="mainNav" aria-label="Navigation principale"><a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#realisations">Projets</a><a href="#experience">Expérience</a><a href="#formation">Formation</a><a href="#contact">Contact</a></nav><div class="language-switcher"><span class="language-current">FR</span><a href="index-en.html" class="language-link" lang="en">EN</a></div><button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button></div></div></header>
 <main>
