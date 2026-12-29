@@ -43,6 +43,9 @@ header{position:sticky;top:0;z-index:1000;background:rgba(4,11,22,.88);backdrop-
 .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:850;font-size:1.05rem}
 .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(34,211,238,.6)}
+.logo-btn{padding:0;border:0;background:none;cursor:zoom-in;border-radius:50%;line-height:0}
+.logo-btn:hover img{border-color:var(--cyan);transform:scale(1.06)}
+.brand img{transition:.2s}
 .brand span{color:var(--cyan)}
 nav.main{display:flex;gap:22px;align-items:center}
 nav.main a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:600}
@@ -157,7 +160,7 @@ nav.main.open{display:flex}.burger{display:block}}
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <header><div class="wrap nav">
-<a class="brand" href="#home"><img src="banner.jpg" alt="" width="44" height="44">Amine&nbsp;<span>Kramo</span></a>
+<span class="brand"><button class="logo-btn" id="logoBtn" type="button" aria-label="Agrandir la photo d’Amine Kramo" aria-haspopup="dialog"><img src="banner.jpg" alt="" width="44" height="44"></button><a class="brand" href="#home">Amine&nbsp;<span>Kramo</span></a></span>
 <nav class="main" id="mainNav" aria-label="Navigation principale"><a href="#home">Accueil</a><a href="#skills">Compétences</a><a href="#projects">Projets</a><a href="#experience">Expérience</a><a href="#education">Formation</a><a href="#contact">Contact</a>
 <span class="lang"><b aria-current="true">FR</b><a href="index-en.html" lang="en" hreflang="en">EN</a></span></nav>
 <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
@@ -306,14 +309,15 @@ else{
 })();
 /* Photo lightbox */
 (function(){
-const btn=document.getElementById('photoBtn'),box=document.getElementById('lightbox'),
-      close=document.getElementById('lbClose');
-if(!btn||!box||!close)return;
-function open(){box.classList.add('open');box.setAttribute('aria-hidden','false');
+const box=document.getElementById('lightbox'),close=document.getElementById('lbClose');
+const btns=[document.getElementById('photoBtn'),document.getElementById('logoBtn')].filter(Boolean);
+if(!btns.length||!box||!close)return;
+let opener=btns[0];
+function open(e){opener=e.currentTarget;box.classList.add('open');box.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';close.focus();}
 function shut(){box.classList.remove('open');box.setAttribute('aria-hidden','true');
-  document.body.style.overflow='';btn.focus();}
-btn.addEventListener('click',open);
+  document.body.style.overflow='';opener.focus();}
+btns.forEach(b=>b.addEventListener('click',open));
 close.addEventListener('click',shut);
 box.addEventListener('click',e=>{if(e.target===box)shut();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open'))shut();});
