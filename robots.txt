@@ -8,3 +8,6 @@ Allow: /
 
 # Sitemap principal du portfolio
 Sitemap: https://kramoamine.github.io/sitemap.xml
+
+# Sitemap KramoTECH Apps
+Sitemap: https://kramoamine.github.io/apps/sitemap.xml
